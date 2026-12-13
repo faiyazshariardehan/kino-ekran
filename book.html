@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book seats — Kino Ekran</title>
+<meta name="description" content="Pick a film, a night and your exact seats at Kino Ekran. A concept booking flow: nothing is charged and nothing leaves your browser.">
+<meta property="og:title" content="Book seats at Kino Ekran">
+<meta property="og:image" content="https://kino-ekran.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDC994">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='5' fill='%23A0110C'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23D2452C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Kino Ekran, home"><i></i><span>Kino Ekran</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#now">Now showing</a>
+    <a href="index.html#week">This week</a>
+    <a href="index.html#visit">Visit</a>
+    <a href="tickets.html">My tickets<span class="badge" data-ticket-count hidden></span></a>
+    <a class="btn sm" href="book.html" aria-current="page">Book seats</a>
+  </nav>
+</div></header>
+
+<div class="book-head"><div class="wrap">
+  <p class="kicker">Box office &middot; from 15:00 until the last film</p>
+  <h1 data-hl="0.9">Take a seat<span class="dot">.</span></h1>
+  <ol class="stepper" id="stepper" aria-label="Booking steps">
+    <li data-step="1"><span class="lbl">Film &amp; time</span></li><li data-step="2"><span class="lbl">Seats</span></li><li data-step="3"><span class="lbl">Your details</span></li><li data-step="4"><span class="lbl">Ticket</span></li>
+  </ol>
+</div></div>
+
+<main id="main" class="wrap book-grid">
+  <div class="steps">
+
+    <section id="s1" class="panel" aria-labelledby="h1s">
+      <h2 id="h1s">What are we watching?</h2>
+      <p class="sub">Pick a film, a night and a time. Past screenings are greyed out.</p>
+      <span class="label" id="lf">Film</span>
+      <div class="pick" id="pickFilm" role="radiogroup" aria-labelledby="lf"></div>
+      <span class="label" id="ld">Night</span>
+      <div class="opts" id="pickDay" role="radiogroup" aria-labelledby="ld"></div>
+      <span class="label" id="lt">Time</span>
+      <div class="opts" id="pickTime" role="radiogroup" aria-labelledby="lt"></div>
+      <div class="actions"><span class="hint" id="h1hint"></span><button class="btn" id="to2" disabled>Choose seats</button></div>
+    </section>
+
+    <section id="s2" class="panel" aria-labelledby="h2s" hidden>
+      <h2 id="h2s">Where do you want to sit?</h2>
+      <p class="sub">Tap a seat to pick it, tap again to let it go. Up to 8 seats per booking. A sofa seats two people.</p>
+      <p class="swipe sr-mobile" aria-hidden="true">Swipe the map sideways to see every seat &rarr;</p>
+      <div class="hall" id="hall" role="group" aria-label="Seat map. Screen is at the top."></div>
+      <div class="legend" aria-hidden="true"><span><i></i>Free</span><span><i class="s"></i>Yours</span><span><i class="t"></i>Taken</span><span><i class="so"></i>Sofa (seats two)</span><span><i class="wcl"></i>Wheelchair space</span></div>
+      <div class="zones"><span>Rows A&ndash;B &#x09F3;250</span><span>C&ndash;G &#x09F3;350</span><span>Wheelchair spaces W &#x09F3;350</span><span>Sofa H &#x09F3;700 per sofa</span></div>
+      <div class="actions"><button class="btn ghost" data-back="1">Back</button><span class="hint" id="h2hint">Pick at least one seat.</span><button class="btn" id="to3" disabled>Your details</button></div>
+    </section>
+
+    <section id="s3" class="panel" aria-labelledby="h3s" hidden>
+      <h2 id="h3s">Who&rsquo;s coming?</h2>
+      <p class="sub">Just enough for the box office to find you. Nothing leaves this browser.</p>
+      <form id="form" novalidate>
+        <div class="fields">
+          <div class="field"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" placeholder="Your name" required><span class="err" id="fne">Tell us the name for the booking.</span></div>
+          <div class="field"><label for="fp">Phone</label><input id="fp" name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX or +880…" required><span class="err" id="fpe">Enter a phone number of at least 8 digits.</span></div>
+          <div class="field full"><label for="fe">Email <span style="opacity:.6;text-transform:none;letter-spacing:0">(optional)</span></label><input id="fe" type="email" name="email" autocomplete="email"><span class="err" id="fee">That email doesn&rsquo;t look right.</span></div>
+        </div>
+        <span class="label">Extras</span>
+        <div id="extras"></div>
+        <span class="label">How would you like to pay?</span>
+        <div class="pay" role="radiogroup">
+          <label><input type="radio" name="pay" value="door" checked><span><b>Pay at the box office</b><small>We hold your seats until 15 minutes before the film starts.</small></span></label>
+          <label><input type="radio" name="pay" value="online"><span><b>Pay online (concept)</b><small>No card needed. This is a demo, so nothing is charged.</small></span></label>
+        </div>
+        <div class="actions"><button type="button" class="btn ghost" data-back="2">Back</button><button type="submit" class="btn" id="confirm">Confirm booking</button></div>
+      </form>
+    </section>
+
+    <section id="s4" class="panel done" aria-labelledby="h4s" hidden>
+      <div style="text-align:center">
+        <p class="kicker" id="doneKick">Booked</p>
+        <h2 id="h4s" data-hl="0.9">See you in the dark<span class="dot">.</span></h2>
+        <p class="sub" id="doneSub" style="margin:0 auto 34px"></p>
+      </div>
+      <div id="ticketHere"></div>
+      <div class="acts" id="doneActs">
+        <button class="btn" id="print">Print ticket</button>
+        <button class="btn ghost" id="ical">Add to calendar</button>
+        <a class="btn ghost" href="tickets.html">My tickets</a>
+        <a class="btn ghost" href="book.html">Book another</a>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="summary" id="summary" aria-label="Your order" aria-live="polite"></aside>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div class="fine" style="margin-top:0;border:0;padding:0">
+    <span>Kino Ekran is a personal concept website by Faiyaz Shariar Dehan. It is not a real cinema, the films are made up, and no payment is ever taken.</span>
+    <span>The painted posters were generated with AI, then art-directed, composed and lettered by me. Unofficial, and not affiliated with any real cinema or streaming service.</span>
+  </div>
+</div></footer>
+
+<script src="common.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
