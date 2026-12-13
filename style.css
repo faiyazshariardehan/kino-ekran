@@ -314,7 +314,9 @@ footer .fine{margin-top:40px;padding-top:22px;border-top:1px solid rgba(243,227,
 .cap-note{margin-top:34px;color:#e1cfae;font-size:14px}
 .dark-band .sh p{color:#e8d9bd;font-size:17px}
 .meta{font-size:13px;line-height:1.5;color:#e8d9bd}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.chip{min-width:0;white-space:nowrap}
+.chip small{letter-spacing:.1em}
 .chip small{font-size:11px}
 .card{min-height:300px}
 .card.ochre{background:var(--ochre);color:var(--ink)}
